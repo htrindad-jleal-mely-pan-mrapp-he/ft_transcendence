@@ -2,3 +2,4 @@ secrets/
 .env
 CLAUDE.md
 .claude/
+subject/

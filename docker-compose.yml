@@ -1,0 +1,27 @@
+name: transcendence
+
+
+services:
+  nginx:
+    build: ./nginx
+    ports: [${HTTPS_PORT:8443}:443]
+    depends_on: [backend]
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    env_file: .env
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+  db:
+    image: mariadb:11.4
+    env_file: .env
+    volumes: [db_data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  db_data:
