@@ -1,12 +1,15 @@
 name: transcendence
 
-
 services:
   nginx:
-    build: ./nginx
-    ports: [${HTTPS_PORT:8443}:443]
-    depends_on: [backend]
+    build:
+      context: .
+      dockerfile: nginx/dockerfile
+    ports: ["${HTTPS_PORT:-8443}:443"]
+    depends_on: [backend, frontend]
     restart: unless-stopped
+  frontend:
+    build: ./frontend
   backend:
     build: ./backend
     env_file: .env

@@ -16,6 +16,6 @@ RUN mkdir -p /etc/nginx/ssl && openssl req -x509 -nodes -days 365 -newkey rsa:20
 	-keyout		/etc/nginx/ssl/transcendence.key \
 	-out		/etc/nginx/ssl/transcendence.crt \
 	-subj		"/CN=localhost" \
-	-addtext	"subjectAltName=DNS:localhost,IP:127.0.0.1"
+	-addext		"subjectAltName=DNS:localhost,IP:127.0.0.1"
 COPY nginx/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/frontend/browser /usr/share/nginx/html
